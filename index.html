@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A cinematic love story website dedicated to one special person." />
+  <title>Our Love Story ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #ff4f81;
+      --secondary: #ff9fba;
+      --dark: #170b11;
+      --dark-soft: #2b1420;
+      --cream: #fff7fa;
+      --white: #ffffff;
+      --text: #f8eaf0;
+      --muted: #d9b8c6;
+      --shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 79, 129, 0.13), transparent 30%),
+        linear-gradient(180deg, #10070b, #1b0c13 35%, #25101a 70%, #10070b);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(10, 4, 7, 0.52), rgba(10, 4, 7, 0.78)),
+        url("https://images.unsplash.com/photo-1518568740560-333139a27e72?auto=format&fit=crop&w=1800&q=88") center/cover;
+      transition: 0.8s ease;
+    }
+
+    .intro-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+    }
+
+    .intro-content {
+      max-width: 850px;
+      text-align: center;
+      animation: introFade 1.2s ease;
+    }
+
+    @keyframes introFade {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+    }
+
+    .intro-kicker {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #ffd7e4;
+      font-size: 0.78rem;
+      margin-bottom: 18px;
+    }
+
+    .intro-content h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.9rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .intro-content h1 span {
+      color: var(--primary);
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+    }
+
+    .intro-content p {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: #ffeaf1;
+      line-height: 1.8;
+    }
+
+    .start-btn,
+    .main-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 28px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 15px 35px rgba(255, 79, 129, 0.35);
+      transition: 0.3s ease;
+    }
+
+    .start-btn:hover,
+    .main-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.35s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(16, 7, 11, 0.88);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 35px rgba(0,0,0,.18);
+    }
+
+    .logo {
+      font-family: "Great Vibes", cursive;
+      color: #ff9fba;
+      font-size: 2.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #f7dce6;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      color: white;
+      font-size: 1.25rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 120px 7% 70px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "♥";
+      position: absolute;
+      top: -100px;
+      right: -50px;
+      font-size: 24rem;
+      color: rgba(255,255,255,.025);
+      z-index: -1;
+    }
+
+    .hero-kicker {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .78rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      font-family: "Great Vibes", cursive;
+      color: var(--primary);
+      font-weight: 400;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .ghost-btn {
+      border-radius: 999px;
+      padding: 14px 24px;
+      color: #ffeaf1;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      transition: .3s;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255,255,255,.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-visual {
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-frame {
+      width: min(430px, 92%);
+      height: 550px;
+      padding: 12px;
+      border-radius: 220px 220px 35px 35px;
+      background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      transform: rotate(2deg);
+    }
+
+    .hero-frame img {
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .floating-line {
+      position: absolute;
+      left: 0;
+      bottom: 15%;
+      max-width: 245px;
+      padding: 17px 19px;
+      border-radius: 18px;
+      background: rgba(31, 12, 20, .82);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      color: #f8dce6;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-line strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-12px); }
+    }
+
+    .section {
+      padding: 95px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-heading span {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    .section-heading h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.2rem, 7vw, 5.3rem);
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      max-width: 700px;
+      margin: 10px auto 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .chapter {
+      max-width: 1120px;
+      margin: 0 auto 28px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter.reverse {
+      grid-template-columns: 1.1fr .9fr;
+    }
+
+    .chapter.reverse .chapter-image {
+      order: 2;
+    }
+
+    .chapter-image {
+      min-height: 460px;
+    }
+
+    .chapter-image img {
+      height: 100%;
+    }
+
+    .chapter-content {
+      padding: 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .chapter-number {
+      color: var(--primary);
+      font-size: .78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .chapter-content h3 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+
+    .chapter-content p {
+      color: var(--muted);
+      line-height: 1.95;
+      margin-bottom: 16px;
+    }
+
+    .quote {
+      margin-top: 10px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--primary);
+      background: rgba(255,79,129,.08);
+      border-radius: 8px 16px 16px 8px;
+      color: #ffe4ed;
+      font-style: italic;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background: linear-gradient(var(--secondary), var(--primary));
+    }
+
+    .timeline-item {
+      width: 50%;
+      padding: 18px 45px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      margin-left: 50%;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 37px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 5px solid #3a1725;
+      box-shadow: 0 0 0 5px rgba(255,79,129,.15);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -10px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -10px;
+    }
+
+    .timeline-card {
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 15px 35px rgba(0,0,0,.14);
+    }
+
+    .timeline-card small {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timeline-card h3 {
+      margin: 8px 0;
+      font-family: "Playfair Display", serif;
+    }
+
+    .timeline-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: .92rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 260px;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(6) {
+      grid-column: span 2;
+    }
+
+    .gallery-item:nth-child(3) {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      height: 100%;
+      transition: .5s ease;
+    }
+
+    .gallery-item::after {
+      content: "Open Memory ❤️";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 5, 10, .55);
+      opacity: 0;
+      transition: .35s;
+      font-weight: 600;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .love-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .love-card {
+      padding: 32px 24px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+      transition: .3s;
+    }
+
+    .love-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .love-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      font-size: 1.5rem;
+    }
+
+    .love-card h3 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 10px;
+    }
+
+    .love-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .92rem;
+    }
+
+    .letter {
+      max-width: 900px;
+      margin: auto;
+      padding: 60px;
+      border-radius: 28px;
+      background:
+        linear-gradient(rgba(255,250,252,.95), rgba(255,250,252,.95)),
+        repeating-linear-gradient(transparent 0 30px, #ffdce8 31px 32px);
+      color: #5f3447;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .letter::before {
+      content: "♥";
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: rgba(255,79,129,.14);
+      font-size: 4rem;
+    }
+
+    .letter h3 {
+      font-family: "Great Vibes", cursive;
+      font-size: 3.7rem;
+      color: var(--primary);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .letter p {
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .signature {
+      text-align: right;
+      font-family: "Great Vibes", cursive;
+      font-size: 2.6rem;
+      color: #321520;
+    }
+
+    .ending {
+      margin: 85px 7%;
+      padding: 85px 30px;
+      border-radius: 34px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(20,8,13,.4), rgba(20,8,13,.8)),
+        url("https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=1800&q=88") center/cover;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .ending h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .ending h2 span {
+      color: var(--primary);
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+    }
+
+    .ending p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: #ffe5ee;
+      line-height: 1.85;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 20px 100px;
+      color: #b98d9f;
+    }
+
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px 8px 8px;
+      border-radius: 999px;
+      background: rgba(28, 10, 17, .88);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .music-btn {
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .music-btn.playing {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,79,129,.5); }
+      70% { box-shadow: 0 0 0 16px rgba(255,79,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,79,129,0); }
+    }
+
+    .music-info strong {
+      display: block;
+      font-size: .8rem;
+      color: #ffe8ef;
+    }
+
+    .music-info span {
+      font-size: .7rem;
+      color: #c79aaa;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 3, 5, .85);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 760px;
+      position: relative;
+      padding: 16px;
+      border-radius: 24px;
+      background: #180a10;
+      border: 1px solid rgba(255,255,255,.08);
+      animation: pop .35s ease;
+    }
+
+    .modal-content img {
+      max-height: 78vh;
+      border-radius: 18px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: rgba(0,0,0,.55);
+      cursor: pointer;
+      font-size: 1.3rem;
+      z-index: 2;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.86); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      color: rgba(255,79,129,.45);
+      pointer-events: none;
+      z-index: 900;
+      animation: fly linear forwards;
+    }
+
+    @keyframes fly {
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: .85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 950px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(320px, 82%);
+        height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #170b11;
+        transition: .35s;
+        box-shadow: -12px 0 35px rgba(0,0,0,.3);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .menu-btn {
+        display: block;
+        z-index: 5;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .chapter,
+      .chapter.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter.reverse .chapter-image {
+        order: 0;
+      }
+
+      .love-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 72px 5%;
+      }
+
+      .navbar {
+        padding: 14px 5%;
+      }
+
+      .hero {
+        padding: 130px 5% 65px;
+      }
+
+      .hero-visual {
+        min-height: 440px;
+      }
+
+      .hero-frame {
+        height: 410px;
+        width: 88%;
+      }
+
+      .floating-line {
+        left: 0;
+        bottom: 8%;
+        max-width: 200px;
+        font-size: .78rem;
+      }
+
+      .chapter-content {
+        padding: 35px 24px;
+      }
+
+      .timeline::before {
+        left: 15px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding: 14px 0 14px 45px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 5px;
+        top: 33px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
+
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(6) {
+        grid-column: span 1;
+      }
+
+      .gallery-item:nth-child(3) {
+        grid-row: span 1;
+      }
+
+      .love-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .letter {
+        padding: 40px 24px;
+      }
+
+      .ending {
+        margin: 60px 5%;
+        padding: 65px 22px;
+      }
+
+      .music-player {
+        right: 12px;
+        bottom: 12px;
+        padding: 6px;
+      }
+
+      .music-info {
+        display: none;
+      }
+
+      .music-btn {
+        width: 55px;
+        height: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body class="locked">
+
+  <!-- Apni MP3 file ka naam song.mp3 rakho -->
+  <audio id="loveSong" loop preload="auto">
+   <source src="./song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Opening Screen -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-content">
+      <div class="intro-kicker">A story dedicated to one special person</div>
+      <h1>Every Love Story Is Beautiful, But <span>Ours Is My Favourite</span></h1>
+      <p>
+        Ye sirf ek website nahi hai. Ye hamari kahani ke un chhote-chhote palon ka collection hai,
+        jo mere liye bahut special hain.
+      </p>
+      <button class="start-btn" id="startStory">Start Our Story ❤️</button>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="logo">Rishabh ❤️ Rupa</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#chapters">Our Story</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#memories">Memories</a></li>
+      <li><a href="#letter">Love Letter</a></li>
+    </ul>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="reveal">
+      <div class="hero-kicker">From the first moment till today</div>
+      <h1>This Is <span>Our Story</span></h1>
+      <p>
+        Kuch kahaniyan ek bade moment se start nahi hoti. Wo dheere-dheere banti hain—
+        ek smile, ek baat, ek meeting aur bahut saari chhoti yaadon se.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#chapters" class="main-btn">Read Our Story</a>
+        <a href="#memories" class="ghost-btn">See Our Memories</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-frame">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/lov.1.jpeg"
+          alt="A beautiful romantic memory"
+        >
+      </div>
+
+      <div class="floating-line">
+        <strong>My Favourite Chapter</strong>
+        Wo chapter jisme tum meri life ka hissa bani.
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="chapters">
+    <div class="section-heading reveal">
+      <span>Our journey</span>
+      <h2>Chapters of Our Story</h2>
+      
+    </div>
+
+    <article class="chapter reveal">
+      <div class="chapter-image">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20221126155049-COLLAGE.jpg"
+          alt="The first time we met"
+        >
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-number">Chapter 01</div>
+        <h3>The First Time I Saw You</h3>
+        <p>
+          Sab kuch bilkul normal tha, lekin tumhe dekhne ke baad wo din normal nahi raha.
+          Shayad us waqt mujhe ye nahi pata tha ki tum meri life mein itni important ban jaogi.
+        </p>
+        <p>
+          Tumhari smile aur tumhara simple sa nature pehli hi baar mein yaad reh gaya.
+        </p>
+        <div class="quote">
+          “Kuch log pehli mulaqat mein yaad nahi rehte, aur kuch kabhi bhoolte hi nahi.”
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter reverse reveal">
+      <div class="chapter-image">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20240122111341.jpg?updatedAt=1783682145818"
+          alt="Our first conversations"
+        >
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-number">Chapter 02</div>
+        <h3>When We Started Talking</h3>
+        <p>
+         1st time 2020 date yd nahi hai jb tumna mujha massage kiya tha na mana tumko kabhi dekha tha mujha laga ki ya bate normali reha gi lakin god ka plane kuch orr hi tha mujha app ki bato sa pyr ho gaya 
+        </p>
+        <p>
+          Chhoti si baat bhi tumse share karne ka mann karta tha, kyunki tumse baat karke sab kuch halka lagta tha.
+        </p>
+        <div class="quote">
+          “Hours felt like minutes whenever I was talking to you.”
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-image">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20250205120322.jpg?updatedAt=1783682136473"
+          alt="A special day together"
+        >
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-number">Chapter 03</div>
+        <h3>Our Little Moments</h3>
+        <p>
+          Hamari story sirf bade moments se nahi bani. Ye un chhoti-chhoti memories se bani hai—
+          saath chalna, cycle pa ghumna , hasi-mazaak, achanak milna, ek dusre ko dekhkar smile karna, ledai jhgda , kismat ka st na dena collag ma gab aa jana  aur bina wajah khush ho jana app ko yd ker ka .
+        </p>
+        <p>
+          Mandir jane ki baatein, subah ki meetings aur wo normal pal bhi mere liye special yaadein ban gaye.
+        </p>
+        <div class="quote">
+          “The best memories are often the ones we never planned.”
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter reverse reveal">
+      <div class="chapter-image">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20260121103611.jpg"
+          alt="The moment I realised my love"
+        >
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-number">Chapter 04</div>
+        <h3>When I Realised</h3>
+        <p>
+          Ek waqt aaya jab mujhe samajh aaya ki tum sirf ek normal person nahi rahi.
+          Tum meri aadat, meri smile aur meri bahut saari khushiyon ka reason ban gayi.
+        </p>
+        <p>
+          Tumhari ek chhoti si baat poora din accha kar deti hi, aur tab samajh aaya—
+          ye feeling normal nahi, bahut special hai i am in love.
+        </p>
+        <div class="quote">
+          “Pata hi nahi chala kab tum meri favourite person ban gayi.”
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-image">
+        <img
+          src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20221205123941-COLLAGE.jpg?updatedAt=1783682085699"
+          alt="Our love story today"
+        >
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-number">Chapter 05</div>
+        <h3>From Then Till Today</h3>
+        <p>
+          Time ke saath bahut saari baatein, emotions aur memories add hoti gayi.
+          Lekin ek cheez same rahi—tum mere liye hamesha special rahi.
+        </p>
+        <p>
+          Aaj bhi tumhara naam dekhkar smile aa jati hai, aur tumse judi har yaad dil ke bahut paas  hai.
+        </p>
+        <div class="quote">
+          “Our story is still being written, one beautiful moment at a time.”
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="section-heading reveal">
+      <span>From then to now</span>
+      <h2>Our Love Timeline</h2>
+     
+    </div>
+
+    <div class="timeline">
+      <article class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <small>First Moment</small>
+          <h3>The First Time I Saw You in 2020</h3>
+          <p>Wo pehla moment jb 1st time mana app ko dekha app maa ke sath deva lena ayy tha </p>
+        </div>
+      </article>
+
+      <article class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <small>First Conversation</small>
+          <h3>When We Started Talking</h3>
+          <p>Hmari bat bhi ek normal conversation sa start hui thi fir app ki bate hmara bich ki similarity me mara dil pta nahi kb kho gaya </p>
+        </div>
+      </article>
+
+      <article class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <small>Special Memory</small>
+          <h3>Our Favourite Day</h3>
+          <p>Lockdown ka samay tha bank ka bahana hmm log nikla tha hmari 1st meeating ajj bhi mera ako ka samna idam clear hai bubu </p>
+        </div>
+      </article>
+
+      <article class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <small>Realisation</small>
+          <h3>When You Became Important</h3>
+          <p>Fir jb apna mujsa duri bna li uss wekt mujha ahsas hua bubu ki appmera liya kitna important ho meri life ma app na mujha darkness sa baher nikala hai ya bat mai kabhi nahi bhulu ga bubu </p>
+        </div>
+      </article>
+
+      <article class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-card">
+          <small>Today</small>
+          <h3>Still My Favourite Person</h3>
+          <p>Itna lumba safer isko orr bhi long kerna hai life long mujha app cahiya app mara liya itna important ho ki mai bta nahi sekta orr utna hi pyar bhi hai app sa bubu</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="memories">
+    <div class="section-heading reveal">
+      <span>Captured forever</span>
+      <h2>Our Beautiful Memories</h2>
+      
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/IMG20260420093844.jpg" alt="Our memory one">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/WhatsApp%20Image%202026-07-10%20at%205.13.21%20PM.jpeg" alt="Our memory two">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/WhatsApp%20Image%202026-07-10%20at%205.12.08%20PM.jpeg" alt="Our memory three">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/WhatsApp%20Image%202026-07-10%20at%205.26.30%20PM.jpeg" alt="Our memory four">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/WhatsApp%20Image%202026-07-10%20at%205.16.19%20PM.jpeg" alt="Our memory five">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://ik.imagekit.io/sob1cbgky/my%20love/WhatsApp%20Image%202026-07-10%20at%205.36.33%20PM.jpeg" alt="Our memory six">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading reveal">
+      <span>Why you are special</span>
+      <h2>Things I Love About You</h2>
+    </div>
+
+    <div class="love-grid">
+      <article class="love-card reveal">
+        <div class="love-icon">😊</div>
+        <h3>Your Smile</h3>
+        <p>Tumhari smile mera her derd ki deva hai.</p>
+      </article>
+
+      <article class="love-card reveal">
+        <div class="love-icon">👀</div>
+        <h3>Your Eyes</h3>
+        <p>Tumhari  ya bungali aankhon mujha bahot pasand hai .</p>
+      </article>
+
+      <article class="love-card reveal">
+        <div class="love-icon">🎵</div>
+        <h3>Your Voice</h3>
+        <p>Tumhari soft and sweet  awaaz mujha bahot acchi lgti hai orr jb app gana gate ho to orr accha legna lagti hai  .</p>
+      </article>
+
+      <article class="love-card reveal">
+        <div class="love-icon">🌸</div>
+        <h3>Your Nature</h3>
+        <p>Tumhara simple aur caring nature tumha orr ladkiyo sa aleg kerti hai tumhara soft nature kisi ko taklif na ho asa sochna mujha psnd hai orr tumhara mujhpa depend hona mera samna buccha bn jana mujha psnd hai .</p>
+      </article>
+
+      <article class="love-card reveal">
+        <div class="love-icon">❤️</div>
+        <h3>Your Care</h3>
+        <p>Tumhara meko laka care kerna jb mai nervas hota hu to mujha samhalna mujha psnd hai .</p>
+      </article>
+
+      <article class="love-card reveal">
+        <div class="love-icon">✨</div>
+        <h3>Everything About You</h3>
+        <p>Tumhari chhoti-chhoti habits tak mujhe yaad rehti hain. </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="letter">
+    <div class="section-heading reveal">
+      <span>Words from my heart</span>
+      <h2>A Letter Just for You</h2>
+    </div>
+
+    <div class="letter reveal">
+      <h3>Dear Rupa,</h3>
+
+      <p>
+        Kabhi-kabhi feelings ko normal words mein explain karna mushkil hota hai.
+        Isliye maine socha ki apni feelings ko ek chhoti si website mein save kar doon.
+      </p>
+
+      <p>
+        Tum meri life mein aayi aur dheere-dheere bahut saari normal cheezein special lagne lagi.
+        Tumse baat karna, tumhe dekhna, tumhari smile aur tumhari chhoti-chhoti baatein—
+        sab meri favourite memories ka hissa ban gayi.
+      </p>
+
+      <p>
+        Mujhe hamari story ka har phase special lagta hai, kyunki usme tum ho.
+        Main nahi jaanta future mein kitne naye chapters add honge,
+        lekin ab tak ka har chapter mere dil ke bahut paas hai.
+      </p>
+
+      <p>
+        Ye website sirf itna kehne ke liye hai—tum meri life ki ek bahut beautiful aur important story ho.
+      </p>
+
+      <div class="signature">Always Yours, Rishabh ❤️</div>
+    </div>
+  </section>
+
+  <section class="ending reveal">
+    <h2>Our Story Is <span>Not Finished Yet...</span></h2>
+    <p>
+      No matter how many new days come, tum hamari story ke sabse beautiful parts ho , or hamasa reho gi .
+      Aur god na hmari story bnai hai .
+    </p>
+    <button class="main-btn" id="replayStory">Replay Our Story ❤️</button>
+  </section>
+
+
+<div style="
+  width: 90%;
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 70px 25px;
+  text-align: center;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #fff8fb, #ffe5ee);
+  box-shadow: 0 20px 50px rgba(255, 79, 129, 0.18);
+">
+  <span style="
+    color: #ff4f81;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  ">
+    From My Heart ❤️
+  </span>
+
+  <h1 style="
+    margin: 20px 0;
+    color: #2c1320;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: 400;
+    line-height: 1;
+  ">
+    I Love You, Rupa ❤️
+  </h1>
+
+  <p style="
+    margin: 0;
+    color: #5b3444;
+    font-size: 18px;
+    line-height: 2;
+  ">
+    Today, tomorrow and forever. ❤️
+  </p>
+</div>
+
+
+  <footer>
+    Made with love for one special person — Rishabh ❤️ Rupa
+  </footer>
+
+  <div class="music-player">
+    <button class="music-btn" id="musicBtn" aria-label="Play music">
+      <span id="musicIcon">▶</span>
+    </button>
+
+    <div class="music-info">
+      <strong>Our Special Song</strong>
+      <span id="musicStatus">Tap to play</span>
+    </div>
+  </div>
+
+  <div class="modal" id="imageModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <img id="modalImage" src="" alt="Selected memory">
+    </div>
+  </div>
+
+  <script>
+    const introScreen = document.getElementById("introScreen");
+    const startStory = document.getElementById("startStory");
+    const replayStory = document.getElementById("replayStory");
+
+    const navbar = document.getElementById("navbar");
+    const navLinks = document.getElementById("navLinks");
+    const menuBtn = document.getElementById("menuBtn");
+
+    const loveSong = document.getElementById("loveSong");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicStatus = document.getElementById("musicStatus");
+
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const closeModal = document.getElementById("closeModal");
+
+    loveSong.volume = 0.35;
+
+    async function playMusic() {
+      try {
+        await loveSong.play();
+        musicIcon.textContent = "❚❚";
+        musicStatus.textContent = "Now playing";
+        musicBtn.classList.add("playing");
+      } catch (error) {
+        musicStatus.textContent = "Add song.mp3";
+      }
+    }
+
+    function pauseMusic() {
+      loveSong.pause();
+      musicIcon.textContent = "▶";
+      musicStatus.textContent = "Music paused";
+      musicBtn.classList.remove("playing");
+    }
+
+    startStory.addEventListener("click", async () => {
+      introScreen.classList.add("hide");
+      document.body.classList.remove("locked");
+      await playMusic();
+
+      setTimeout(() => {
+        introScreen.classList.add("hidden");
+      }, 850);
+    });
+
+    replayStory.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (loveSong.paused) {
+        playMusic();
+      } else {
+        pauseMusic();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.querySelectorAll(".gallery-item img").forEach(image => {
+      image.parentElement.addEventListener("click", () => {
+        modalImage.src = image.src;
+        modalImage.alt = image.alt;
+        imageModal.classList.add("show");
+        document.body.classList.add("locked");
+      });
+    });
+
+    function closeImageModal() {
+      imageModal.classList.remove("show");
+      document.body.classList.remove("locked");
+    }
+
+    closeModal.addEventListener("click", closeImageModal);
+
+    imageModal.addEventListener("click", event => {
+      if (event.target === imageModal) {
+        closeImageModal();
+      }
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 13 + Math.random() * 18 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    setInterval(createHeart, 850);
+  </script>
+</body>
+</html>
